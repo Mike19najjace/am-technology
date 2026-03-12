@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Technology | MLX90614</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("s0XfxHDqw98O3Sgy8");
+        })();
+    </script>
+
+    <style>
+        :root {
+            --primarna-zuta: #FFCC00;
+            --tamna-pozadina: #0a0a0a;
+            --siva-kartica: #1a1a1a;
+            --tekst-bijela: #ffffff;
+            --font-nav: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--tamna-pozadina);
+            color: var(--tekst-bijela);
+            scroll-behavior: smooth;
+            padding-right: 220px;
+        }
+
+        .navbar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 200px;
+            height: 100vh;
+            z-index: 1000;
+            background: rgba(0,0,0,0.98);
+            border-left: 2px solid var(--primarna-zuta);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 10px;
+            box-sizing: border-box;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--tekst-bijela);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .nav-logo span { color: var(--primarna-zuta); display: block; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-nav);
+            font-weight: 600;
+            font-size: 16px;
+            transition: .3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover { color: var(--primarna-zuta); }
+
+        header {
+            padding: 100px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            background: radial-gradient(circle at top right,#333,#0a0a0a);
+        }
+
+        .header-tekst { max-width: 600px; }
+
+        .header-tekst h1 {
+            font-size: 50px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .header-tekst h1 mark {
+            background: var(--primarna-zuta);
+            color: black;
+            padding: 5px 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-kupi {
+            background: var(--primarna-zuta);
+            color: black;
+            padding: 15px 40px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+        }
+
+        .aktivnost-card {
+            background: var(--siva-kartica);
+            border-radius: 20px;
+            border: 1px solid #333;
+            margin-bottom: 30px;
+            padding: 40px;
+        }
+
+        .slider {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .slider img {
+            width: 100%;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .slider img.active { display: block; }
+
+        .slider button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: black;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .prev { left: 5px; }
+        .next { right: 5px; }
+
+        h2 { text-align: center; font-size: 35px; color: var(--primarna-zuta); text-transform: uppercase; }
+
+        form {
+            background: var(--siva-kartica);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        footer {
+            background: #000;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            body { padding-right: 0; }
+            .navbar { position: relative; width: 100%; height: auto; flex-direction: row; border-left: none; border-bottom: 2px solid var(--primarna-zuta); }
+            .nav-links { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">AM <span>Technology</span></div>
+        <ul class="nav-links">
+            <li><a href="#proizvod">Proizvod</a></li>
+            <li><a href="#aktivnosti">Aktivnosti</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <header id="proizvod">
+        <div class="header-tekst">
+            <div style="background:var(--primarna-zuta);color:black;display:inline-block;padding:5px 15px;font-weight:900;margin-bottom:10px;">30% OFF</div>
+            <h1>NAJNOVIJI DIGITALNI <br> <mark>MLX90614</mark></h1>
+            <p>BRZO. PRECIZNO. BESKONTAKTNO.<br>Pouzdano rješenje za svaki dom i posao.</p>
+            <button class="btn-kupi" onclick="window.scrollTo({top:0,behavior:'smooth'})">KUPI SADA!</button>
+        </div>
+        <img src="am_logo.png" alt="AM Technology Logo" style="width:400px; border-radius:30px;">
+    </header>
+
+    <section id="aktivnosti">
+        <h2>Naše Aktivnosti</h2>
+        <div id="aktivnostiContainer" style="max-width:900px;margin:auto;padding:20px;"></div>
+    </section>
+
+    <section id="kontakt">
+        <h2>Kontaktirajte Nas</h2>
+        <form id="contact-form" style="max-width:500px;margin:auto;">
+            <input type="text" name="user_name" placeholder="Vaše Ime" required>
+            <input type="email" name="user_email" placeholder="Vaš Email" required>
+            <input type="text" name="subject" placeholder="Naslov poruke (Subject)" required>
+            <textarea name="message" placeholder="Upit za proizvod" required></textarea>
+            <button type="submit" class="btn-kupi" style="clip-path:none;width:100%">POŠALJI PORUKU</button>
+        </form>
+        <p id="emailStatus" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
+    </section>
+
+    <footer>
+        <p><strong>AM Technology</strong> | +387 64 403 5284</p>
+        <p>© 2026 Andrej i Mak - JU Srednja ekonomska škola</p>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const status = document.getElementById('emailStatus');
+
+            emailjs.sendForm('service_pi58e6f', 'template_7cu444p', this)
+                .then(() => {
+                    status.innerText = "✅ Poruka uspješno poslana!";
+                    status.style.color = "#FFCC00";
+                    this.reset();
+                }, () => {
+                    status.innerText = "❌ Greška pri slanju.";
+                    status.style.color = "red";
+                });
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC46EZRv4pN8THyXwoO22M0FBFrgqFtMS4",
+            authDomain: "andraprojekt.firebaseapp.com",
+            projectId: "andraprojekt",
+            storageBucket: "andraprojekt.firebasestorage.app",
+            messagingSenderId: "202279206861",
+            appId: "1:202279206861:web:3c48e122ea3917cbff4e84"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const container = document.getElementById("aktivnostiContainer");
+
+        function createHTML(data) {
+            const imgs = (data.slike || []).map((u, i) => `<img src="${u}" class="${i == 0 ? 'active' : ''}">`).join("");
+            return `
+                <div class="aktivnost-card">
+                    <h3>${data.naslov}</h3>
+                    <p>${data.opis}</p>
+                    <div class="slider">
+                        ${imgs}
+                        <button class="prev">‹</button>
+                        <button class="next">›</button>
+                    </div>
+                </div>`;
+        }
+
+        function initSliders() {
+            document.querySelectorAll(".slider").forEach(sl => {
+                const imgs = sl.querySelectorAll("img");
+                let i = 0;
+                if (imgs.length <= 1) return;
+
+                sl.querySelector(".next").onclick = () => {
+                    i = (i + 1) % imgs.length;
+                    show();
+                };
+
+                sl.querySelector(".prev").onclick = () => {
+                    i = (i - 1 + imgs.length) % imgs.length;
+                    show();
+                };
+
+                function show() {
+                    imgs.forEach(im => im.classList.remove("active"));
+                    imgs[i].classList.add("active");
+                }
+            });
+        }
+
+        async function load() {
+            const hardcoded = [
+                {
+                    naslov: "Skandal sa prototipom uređaja",
+                    opis: "U kompaniji AM Technology pojavio se mali skandal kada je otkriven pokušaj krađe prototipa novog uređaja. Andrej i Mak su brzo reagovali i pooštrili sigurnosne mjere.",
+                    slike: ["skandal.jpg"]
+                },
+                {
+                    naslov: "Velika investicija u razvoj",
+                    opis: "Andrej i Mak su najavili veliku investiciju u razvoj novih senzora za mjerenje temperature i pametnih uređaja.",
+                    slike: ["investicija.jpg"]
+                },
+                {
+                    naslov: "Internacionalni shipping",
+                    opis: "Kompanija AM TECHNOLOGY uspješno je osposobila internacionalni shipping uspostavljanjem saradnje s pouzdanim logističkim partnerima i uvođenjem modernih sistema za praćenje pošiljki. Na taj način omogućena je brza, sigurna i efikasna dostava proizvoda kupcima širom svijeta, uz optimizaciju troškova i vremena transporta.",
+                    slike: ["shipping.jpg"]
+                }
+            ];
+
+            hardcoded.forEach(item => {
+                container.innerHTML += createHTML(item);
+            });
+
+            initSliders();
+        }
+
+        load();
+    </script>
+</body>
+</html>
